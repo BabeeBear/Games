@@ -1,0 +1,271 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  background-color: #000000;
+  color: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container-fluid {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.header {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(3, 150px);
+  grid-template-rows: repeat(3, 150px);
+  gap: 5px;
+  padding: 5px;
+  background-color: #ffffff;
+}
+
+.square {
+  background-color: #000000;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background-color 0.1s ease;
+}
+
+.square:hover:not(.filled) {
+  background-color: #333333;
+}
+
+.square.filled {
+  cursor: not-allowed;
+}
+
+.square.x::before,
+.square.x::after {
+  content: '';
+  position: absolute;
+  width: 70%;
+  height: 5px;
+  background-color: #ffffff;
+}
+
+.square.x::before {
+  transform: rotate(45deg);
+}
+
+.square.x::after {
+  transform: rotate(-45deg);
+}
+
+.square.o::before {
+  content: '';
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  border: 5px solid #ffffff;
+  border-radius: 50%;
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.score-section {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+}
+
+.player-score {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.score-label {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.score-value {
+  font-size: 50px;
+  font-weight: 700;
+}
+
+.game-status {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.btn-restart {
+  background-color: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Raleway', sans-serif;
+}
+
+.btn-restart:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.game-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.95);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.game-overlay.active {
+  display: flex;
+}
+
+.overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.overlay-message {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .game-board {
+    grid-template-columns: repeat(3, 120px);
+    grid-template-rows: repeat(3, 120px);
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .score-section {
+    gap: 30px;
+  }
+
+  .score-label {
+    font-size: 16px;
+  }
+
+  .score-value {
+    font-size: 40px;
+  }
+
+  .game-status {
+    font-size: 20px;
+  }
+
+  .overlay-message {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 540px) {
+  .game-board {
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+  }
+
+  .header {
+    top: 15px;
+    left: 15px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .score-section {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .score-label {
+    font-size: 14px;
+  }
+
+  .score-value {
+    font-size: 32px;
+  }
+
+  .game-status {
+    font-size: 18px;
+  }
+
+  .overlay-message {
+    font-size: 28px;
+    padding: 0 20px;
+  }
+
+  .btn-restart {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
